@@ -1,0 +1,42 @@
+[
+    {
+        "contract_id": "C001",
+        "company": "TechNova",
+        "client": "RetailCo",
+        "amount": 5000000,
+        "date": "2025-01-15",
+        "description": "Development of inventory management software."
+    },
+    {
+        "contract_id": "C002",
+        "company": "CloudBridge",
+        "client": "FinanceCo",
+        "amount": 3200000,
+        "date": "2025-02-10",
+        "description": "Cloud migration and infrastructure services."
+    },
+    {
+        "contract_id": "C003",
+        "company": "TechNova",
+        "client": "HealthCo",
+        "amount": 2100000,
+        "date": "2025-03-12",
+        "description": "Development of a data analytics platform."
+    },
+    {
+        "contract_id": "C004",
+        "company": "DataSphere",
+        "client": "RetailCo",
+        "amount": 4500000,
+        "date": "2025-04-20",
+        "description": "Customer analytics and demand forecasting."
+    },
+    {
+        "contract_id": "C005",
+        "company": "CloudBridge",
+        "client": "HealthCo",
+        "amount": 1800000,
+        "date": "2025-05-05",
+        "description": "Database modernization and technical support."
+    }
+]
