@@ -16,6 +16,41 @@ A Retrieval-Augmented Generation (RAG) pipeline retrieves the most relevant cont
 
 To improve performance, indexing is separated from retrieval by generating contract embeddings once and reusing them for subsequent queries. This reduces embedding API calls from six to one per question after initialization, an 83.3% reduction.
 
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A["contracts.json<br/>Raw contract data"]
+    B["Data Ingestion and Cleaning<br/>Python"]
+    C["SQLite<br/>Structured data persistence"]
+    D["SQL Queries<br/>Structured data retrieval"]
+    E["Embedding Generation<br/>OpenAI"]
+    F["In-Memory Vectors"]
+    Q["User Question"]
+    G["Semantic Search<br/>Query embedding + cosine similarity"]
+    H["Top K Contracts"]
+    I["Context Construction"]
+    J["LLM Generation<br/>GPT-4o-mini"]
+    K["Final Answer"]
+
+    A --> B
+    B --> C
+    C --> D
+    B --> E
+    E --> F
+    F --> G
+    Q --> G
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+```
+
+The architecture separates structured data storage from semantic
+retrieval and answer generation. Contract embeddings are generated
+once during initialization and reused for subsequent queries,
+reducing redundant API calls and improving efficiency.
+
 ## Features
 
 - JSON data ingestion and cleaning
