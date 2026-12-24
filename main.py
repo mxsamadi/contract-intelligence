@@ -1,10 +1,10 @@
-import time
-import numpy as np
-from openai import OpenAI
-from dotenv import load_dotenv
-import json
-import sqlite3
-import re
+import time  # Measure response time
+import numpy as np  # Perform vector calculations
+from openai import OpenAI   # Generate embeddings and LLM answers
+from dotenv import load_dotenv   # Load the API key from .env
+import json  # Read JSON contract data
+import sqlite3  # Store and query structured contract data
+import re   # Use regular expressions for text cleaning
 
 # Load contract data from the JSON file
 with open("data/contracts.json", "r") as file:
@@ -76,10 +76,10 @@ cursor.execute("""
     )
 """)
 
-conn.commit()
+conn.commit()   # It saves pending transaction changes to the database
 
 # Insert cleaned contracts into the database
-for contract in contracts:
+for contract in contracts:             # The loop takes each Python dictionary and inserts its values into the SQLite table
     cursor.execute("""
         INSERT OR REPLACE INTO contracts
         VALUES (?, ?, ?, ?, ?, ?)
@@ -97,7 +97,7 @@ conn.commit()
 # Retrieve all contract records
 cursor.execute("SELECT * FROM contracts")
 
-for row in cursor.fetchall():
+for row in cursor.fetchall():   # fetchall() retrieve all remaining rows
     print(row)
 
 # Close the database connection
@@ -148,7 +148,7 @@ print(embedding[:5])
 print("Embedding dimensions:", len(embedding))
 
 # Calculate similarity between two embeddings
-def cosine_similarity(a, b):
+def cosine_similarity(a, b):   # Cosine similarity measures the similarity between two vectors based on their direction rather than their magnitude
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
 
@@ -199,12 +199,15 @@ def answer_question(contracts, question):
     results = semantic_search(contracts, question, top_k=2)
 
     # Prepare contract context without embedding vectors
+    # The LLM needs the original contract information, not numerical vectors.
+    # Excluding embeddings reduces input token usage, cost, and potentially latency.
+    # Embeddings have already served their purpose during retrieval.
     context = "\n".join(
         str({k: v for k, v in contract.items() if k != "embedding"})
         for contract, score in results
     )
 
-    # Generate an answer using the retrieved context
+     # Generate an answer using the retrieved context
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
