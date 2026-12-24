@@ -21,6 +21,43 @@ JSON Data → Data Cleaning → SQLite Storage
 
 Cleaned Contracts → Embeddings → Semantic Search → LLM → Answer
 
+## Technical Design Decisions
+
+### SQLite vs. Semantic Search
+
+SQLite provides structured data storage and supports
+deterministic operations such as filtering, aggregation,
+and numerical calculations.
+
+Semantic search uses text embeddings to retrieve contracts
+based on meaning rather than exact keyword matches.
+
+### Cosine Similarity
+
+Cosine similarity measures the alignment between query
+and contract embeddings, allowing contracts to be ranked
+by semantic relevance.
+
+### Retrieval-Augmented Generation (RAG)
+
+The system retrieves the most relevant contracts and
+provides them as context to an LLM, improving answer
+relevance and reducing the risk of hallucinations.
+
+### Embedding Optimization
+
+Contract embeddings are generated once per program
+execution and reused for subsequent queries.
+
+This reduces embedding API calls per question from
+six to one after initialization, an 83.3% reduction.
+
+### Scalability
+
+For larger datasets, the system could be extended with
+persistent vector storage, batch embedding generation,
+and approximate nearest neighbor search.
+
 ## Technologies
 
 - Python
