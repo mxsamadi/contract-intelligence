@@ -4,6 +4,18 @@ A lightweight AI-powered contract intelligence system that combines
 structured data processing, semantic search, and Retrieval-Augmented
 Generation (RAG) to extract insights from contract data.
 
+## Project Overview
+
+This project implements a lightweight AI-powered contract intelligence system that allows users to retrieve information from contract data using natural language.
+
+The pipeline starts by ingesting JSON data, standardizing company names, cleaning contract amounts, and storing structured records in a SQLite database.
+
+For semantic search, OpenAI embeddings represent contract descriptions as numerical vectors, while cosine similarity ranks contracts based on their relevance to a user's question.
+
+A Retrieval-Augmented Generation (RAG) pipeline retrieves the most relevant contracts and provides them to an LLM to generate context-based answers.
+
+To improve performance, indexing is separated from retrieval by generating contract embeddings once and reusing them for subsequent queries. This reduces embedding API calls from six to one per question after initialization, an 83.3% reduction.
+
 ## Features
 
 - JSON data ingestion and cleaning
